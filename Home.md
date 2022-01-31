@@ -8,7 +8,7 @@ https://github.com/PreibischLab/STIM (Github with documentation)
 https://www.biorxiv.org/content/10.1101/2021.12.07.471629v1 (Publication)
 
 ## Goals
-* Support ome.zarr (myself)
+* Support ome.zarr & HDF5 (myself)
 * Distributed Spark processing (Marwan)
 * Improve python bindings (Marwan)
 
