@@ -1,14 +1,14 @@
 # Goals for the Bioimage ome.zarr Hackathon
 
 ## Current State
-https://github.com/PreibischLab/STIM
+https://github.com/PreibischLab/STIM (Github with documentation)
   * Runnable from Java
   * Runnable via CmdLine
 
-https://www.biorxiv.org/content/10.1101/2021.12.07.471629v1
+https://www.biorxiv.org/content/10.1101/2021.12.07.471629v1 (Publication)
 
 ## Goals
-Support ome.zarr
-Distributed Spark processing (Marwan)
-Improve python bindings
+* Support ome.zarr (myself)
+* Distributed Spark processing (Marwan)
+* Improve python bindings (Marwan)
 
