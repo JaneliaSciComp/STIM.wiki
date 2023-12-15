@@ -1,11 +1,11 @@
-### Using Conda (all platforms)
+# Using Conda (all platforms)
 
 We recommend using Conda to install STIM. If you don't have Conda installed, please follow the instructions [here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/). Once Conda is installed, you can install STIM from conda-forge by running:
 ```bash
 conda install -c conda-forge stim
 ```
 
-### Building from source (Ubuntu)
+# Building from source (Ubuntu)
 
 Building STIM from source requires maven and OpenJDK8 (or newer). On Ubuntu, you can install them via the default package manager:
 ```bash

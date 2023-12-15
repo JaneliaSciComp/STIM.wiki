@@ -3,7 +3,7 @@ To get started please follow the [Installation instructions](#Installation-instr
 For the tutorials, please download the example Visium data by clicking [here](https://drive.google.com/file/d/1qzzu4LmRukHBvbx_hiN2FOmIladiT7xx/view?usp=sharing) and navigate to the folder where the data is stored. We assume you installed STIM using Conda and have the appropriate Conda environment active. If you compiled STIM from source, the executables may not be in your `$PATH`. In this case, call them with the full path (e.g., `./st-explorer` if you installed them in the current directory).
 ***Note: your browser might automatically unzip the data, we cover both cases during the resaving step in the tutorials below.***
 
-### Data layout
+# Data layout
 
 A spatial transcriptomics dataset can consist of a single 2-dimensional (2d) slice, or a container that contains several 2d slices and thereby forms a 3d volume. Note that for any 3d volume (container-dataset), each 2d slice can also be addressed as an individual dataset (slice-dataset). Most commands support both types of datasets, while some require a container (e.g. alignment).
 
@@ -24,7 +24,7 @@ For alignment of several slices, slices have to be grouped into an N5-container 
 * perform global alignment of all slices using `st-align-global` (yielding the actual transformation for each slice-dataset);
 * visualize globally aligned data in BigDataViewer using `st-bdv-view`.
 
-### Tutorial: interactively exploring a single slice-dataset
+# Tutorial: interactively exploring a single slice-dataset
 
 1. First, we need to convert the data we just downloaded as CSV into one of the supported formats for efficent storage and access to the dataset. We want the first slice of the data to be saved in an anndata file called `slice1.h5ad`. Assuming the data are in the downloaded `visium.zip` file in the same directory as the executables, execute the following:
 ```bash
@@ -45,7 +45,7 @@ st-render -i slice1.h5ad -g 'Calm2,Mbp' -sf 0.5
 You can now for example overlay both images into a two-channel image using `Image > Color > Merge Channels` and select **Calm2** as magenta and **Mbp** as green. You could for example convert this image to RGB `Image > Type > RGB Color` and then save it as TIFF, JPEG or AVI (e.g JPEG compression). **These can be added to your presentation or paper for example, check out our beautiful AVI** [here](https://github.com/PreibischLab/STIM/blob/master/src/main/resources/calm2-mbp.avi) (you need to click download on the right top). You could render a bigger image setting `-s 0.1`. ***Note: Please check the documentation of [ImageJ](https://imagej.net) and [Fiji](http://fiji.sc) for help how to further process images.***
 
 
-### Tutorial: aligning a multi-slice container-dataset
+# Tutorial: aligning a multi-slice container-dataset
 
 0. Make sure you followed the previous tutorial such that you've already resaved the first slice of the visium dataset as anndata file `slice1.h5ad`.
 
