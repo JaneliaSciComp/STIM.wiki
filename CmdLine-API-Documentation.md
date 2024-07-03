@@ -1,4 +1,4 @@
-# Resaving
+# Resaving (`st-resave`)
 Resave (compressed) textfiles to one of the layouts described above (and optionally `--normalize`) using
 ```bash
 st-resave \
@@ -38,7 +38,7 @@ ACCGTCTGAATTC,40
 ...
 ```
 
-# Adding annotations
+# Adding annotations (`st-add-annotations`)
 You can also add CSV annotations (e.g., celltypes) to an existing dataset (within or outside some N5-container):
 ```bash
 st-add-annotations \
@@ -49,7 +49,7 @@ st-add-annotations \
 The annotations are stored in the dataset within the intended group as `label` if the `-l` option is given, otherwise the label is taken from the file name (in the above case, `celltypes`).
 Note that this command does not act upon missing barcodes, but only warns about them.
 
-# Normalization
+# Normalization (`st-normalize`)
 You can run the normalization also independently after resaving if desired. The tool can resave datasets within or outside of an N5-container:
 ```bash
 st-normalize \
@@ -60,7 +60,7 @@ st-normalize \
 The only parameter you have to provide is the comma separated list of input datasets `-i` which are assumed to reside in an N5-container if additionally the `-c` option is given.
 You can optionally define a comma separated list of output paths `-o` (otherwise it'll append `'-normed'` to the dataset names).
 
-# Iteractive viewing application
+# Iteractive viewing application (`st-explorer`)
 Run the interactive viewer as follows
 ```bash
 st-explorer \
@@ -71,7 +71,7 @@ It allows you to browse the data in realtime for all genes and datasets.
 If data is registered it will automatically use the transformations that are stored in the metadata to properly overlay individual datasets.
 The optional switch `-d` allows you to select a subset of datasets if `-i` is an N5-container, and using `-c` allows to preset the BigDataViewer intensity range.
 
-# Render images and view or save as TIFF
+# Render images and view or save as TIFF (`st-render`)
 In order to render images of spatial sequencing datasets (can be saved as TIFF or displayed on screen using ImageJ) please run
 ```bash
 st-render \
@@ -93,7 +93,7 @@ st-render \
 ```
 If you only define the input path `-i` and one or more genes `-g`, the rendered image will be displayed as an ImageJ image. If the input is an N5-container, all datasets will be rendered as 3D image. When defining an output directory `-o` images will not be displayed, but saved as TIFF (stacks) into the directory with filenames corresponding to the gene name. The optional switch `-d` allows you to select a subset of datasets if `-i` is an N5-container (default: all datasets), `-s` scales the rendering (default: 0.05), `--ffSingleSpot` enables a single-spot filter (default: off), `--ffMedian=5.0` applies median filtering in locations space (not on top of the rendered image) with a certain radius (default: off), `-rf` sets the smoothness factor for rendering of the sparse dataset, and `-b` sets the size of an extra black border around the location coordinates (default: 20). Finally, `--ignoreTransforms` lets you ignore all transforms associated with the datasets (e.g., alignment) when rendering.
 
-# View selected genes for an entire container as 2D or 3D using BigDataViewer
+# View selected genes using BigDataViewer (`st-bdv-view`)
 In order to interactively browse the 2D space of one or more datasets with BigDataViewer you can
 ```bash
 st-bdv-view \
@@ -144,7 +144,7 @@ These pairwise alignments can _optionally_ be viewed and confirmed using **`st-a
 Finally, a globally optimal model for each slide will computed using **`st-align-global`**, which supports a refinement using Iterative Closest Point (ICP) matching.
 **Note:** the alignment process inherently requires multiple datasets and additional metadata to be stored. Therefore, the following commands can only be used with an N5-container.
 
-## Pairwise alignment
+## Pairwise alignment (`st-align-pairs`)
 
 The pairwise alignment uses SIFT to align pairs of 2d slices.
 _**Important note:** the order of the datasets as they are passed into the program is crucial as it determines which slices are next to each other.
@@ -186,7 +186,7 @@ The alignment itself has more paramters that can be adjusted. The maximal error 
 The results of the alignment will be shown by default using a gene (selected automatically or defined via `--renderingGene`, which can be deactivated using `--hidePairwiseRendering`. 
 
 
-## Manually adding matches
+## Manually adding matches (`st-align-pairs-add`)
 
 To manually add point matches between two slices (e.g., computed from an external program), you can use the following command:
 ```bash
@@ -213,7 +213,7 @@ The results of the alignment will be shown by default using a gene (selected aut
 The images used for alignment are rendered as in the viewing programs above. The scaling of the images can be changed using `-s` (default: 0.05 or 5%), and the smoothness factor can be changed using `-rf` (default: 4.0). If point matches for a particular pair are already present, the application will quit. To store them anyways, use `--overwrite`.
 
 
-## Interactive alignment
+## Interactive alignment (`st-align-interactive`)
 
 To interactively align two datasets using a Graphical User Interface (GUI), you can use the following command:
 ```bash
@@ -244,7 +244,7 @@ Alignment can be performed manually (with the mouse) or automatically with SIFT 
 The results of alignment are automatically shown for the selected gene, and the transformation matrix can be stored to the container. 
 
 
-## View pairwise alignment
+## View pairwise alignment (`st-align-pairs-view`)
 
 This command allows to manually inspect pairwise alignments between slices and to test out the effect of different transformation models (from fully rigid to fully affine). It uses all identified corresponding points to compute the respective transformation that minimizes the distance between all points.
 ```bash
@@ -258,7 +258,7 @@ st-align-pairs-view \
 ```
 Pairs of datasets `-d` from the selected N5-container `-c` will be visualized for a gene of choice defined by `-g`. If `-d` is omitted, all pairs will be displayed. The images are rendered as explained above. The scaling of the images can be changed using `-s` (default: 0.05 or 5%), and the smoothness factor can be changed using `-rf` (default: 4.0). Importantly, `-l` allows to set the lambda of the 2D interpolated transformation model(s) (affine/rigid). Specifically, lambda defines the degree of rigidity, fully affine is 0.0, fully rigid is 1.0 (default: 1.0 - rigid). A sensible choice might be 0.1.
 
-## Global optimization and ICP refinement
+## Global optimization and ICP refinement (`st-align-global`)
 
 The global optimization step minimizes the distance between all corresponding points across all pairs of slices (at least two) and includes an optional refinement step using the iterative closest point (ICP) algorithm.
 ```bash
