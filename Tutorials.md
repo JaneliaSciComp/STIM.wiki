@@ -34,13 +34,13 @@ This will automatically load the `*.csv` files from within the zipped file and c
 
 2. Next, we will simply take a look at the slice-dataset directly:
 ```bash
-st-explorer -i slice1.h5ad -c '0,110'
+st-explorer -i slice1.h5ad
 ```
 First, type `calm2` into the 'search gene' box. Using `-c '0,110'` we already set the display range to more or less match this dataset. You can manually change it by clicking in the BigDataViewer window and press `s` to bring up the brightness dialog. Feel free to play with the **Visualization Options** in the explorer, e.g. move **Gauss Rendering** to 0.5 to get a sharper image and then play with the **Median Filter** radius to filter the data.
 
 3. <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/overlay calm2-mbp.png" alt="Example overlay of calm-2, mbp" width="280">Now, we will create a TIFF image for gene Calm2 and Mbp:
 ```bash
-st-render -i slice1.h5ad -g 'Calm2,Mbp' -sf 0.5
+st-render -i slice1.h5ad -g 'Calm2,Mbp' -rf 0.5
 ```
 You can now for example overlay both images into a two-channel image using `Image > Color > Merge Channels` and select **Calm2** as magenta and **Mbp** as green. You could for example convert this image to RGB `Image > Type > RGB Color` and then save it as TIFF, JPEG or AVI (e.g JPEG compression). **These can be added to your presentation or paper for example, check out our beautiful AVI** [here](https://github.com/PreibischLab/STIM/blob/master/src/main/resources/calm2-mbp.avi) (you need to click download on the right top). You could render a bigger image setting `-s 0.1`. ***Note: Please check the documentation of [ImageJ](https://imagej.net) and [Fiji](http://fiji.sc) for help how to further process images.***
 
@@ -65,34 +65,41 @@ It will automatically load the `*.csv` files from within the zipped file and add
 
 3. Next, we can again take a look at the data, which now includes both slice-datasets. We can do this interactively or by rendering using one of the following commands:
 ```bash
-st-explorer -i visium.n5 -c '0,110'
-st-bdv-view -i visium.n5 -c '0,110' -g 'Calm2,Mbp' -sf 0.5
-st-render -i visium.n5 -g 'Calm2,Mbp' -sf 0.5
+st-explorer -i visium.n5
+st-bdv-view -i visium.n5 -g 'Calm2,Mbp' -rf 0.5
+st-render -i visium.n5 -g 'Calm2,Mbp' -rf 0.5
 ```
+
 Selecting genes and adjusting visualization options work exactly as in the first tutorial.
 <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/overlay calm2-mbp.png" alt="Example overlay of calm-2, mbp" width="280">We can now overlay both images into a two-channel image again using `Image > Color > Merge Channels` and select **Calm2** as magenta and **Mbp** as green. By flipping through the slices (slice1 and slice2) you will realize that they are not aligned.
 
 4. To remedy this, we will perform alignment of the two slices. We will use 15 automatically selected genes `-n`, a maximum error of 100 `--maxEpsilon` (in units of the sequenced locations) and require at least 30 inliers per gene `--minNumInliersGene` (this dataset is more robust than the SlideSeq one). **The alignment process takes around 1-2 minutes on a modern notebook.** *Note: at this point no transformations are stored within the container-dataset, but only the list of corresponding points between all pairs of slices.*
 ```bash
-st-align-pairs -c visium.n5 -n 15 -sf 0.5 --maxEpsilon 100 --minNumInliersGene 30
+st-align-pairs -c visium.n5 -n 15 -rf 0.5 --maxEpsilon 100 --minNumInliersGene 30
 ```
 
 For your dataset, the optimal choice of parameters may vary. A good baseline for the `--maxEpsilon` parameter is ten times the average distance between the sequenced points. If the `--maxEpsilon` option is not given, this value is computed and used automatically. For the number of selected genes `-n`, higher values yield better results but then alignment is slower. Increasing the minimal number of inliers per gene `--minNumInliersGene` can also increase alignment quality, but can lead to the alignment to fail.
 
 5. <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/align_mt-Nd4-1.gif" alt="Example alignment" width="480"> Now we will visualize before/after alignment of this pair of slices. To this end, we create two independent images, one using `st-render` (see above) and one using `st-align-pairs-view` on the automatically selected gene **mt-Nd4**. `st-render` will display the slices unaligned, while `st-align-pairs-view` will show them aligned. 
 ```bash
-st-render -i visium.n5 -sf 0.5 -g mt-Nd4
-st-align-pairs-view -c visium.n5 -sf 0.5 -g mt-Nd4
+st-render -i visium.n5 -rf 0.5 -g mt-Nd4
+st-align-pairs-view -c visium.n5 -rf 0.5 -g mt-Nd4
 ```
 *Note: to create the GIF shown I saved both images independently, opened them in Fiji, cropped them, combined them, converted them to 8-bit color, set framerate to 1 fps, and saved it as one GIF.* 
 
 6. Finally, we perform the global alignment. In this particular case, it is identical to the pairwise alignment process as we only have two slices. However, we still need to do it so the **final transformations for the slices are stored in the slice-datasets.** After that, `st-explorer`, `st-bdv-view` and `st-render` will take these transformations into account when displaying the data. This final processing step usually only takes a few seconds.
 ```bash
-st-align-global -c visium.n5 --absoluteThreshold 100 -sf 0.5 --lambda 0.0 --skipICP
+st-align-global -c visium.n5 --absoluteThreshold 100 -rf 0.5 --lambda 0.0 --skipICP
 ```
 
-7. <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/bdv-calm2-mbp-mtnd4.png" alt="Example alignment" width="240">The final dataset can for example be visualized and interactively explored using BigDataViewer. Therefore, we specify three genes `-g Calm2,Mbp,mt-Nd4`, a crisper rendering `-sf 0.5`, and a relative z-spacing between the two planes that shows them close to each other `-z 2`. Of course, the same data can be visualized using `st-explorer` and `st-render`, and visualization options such as color or contrast per gene can be adjusted manually.
+7. <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/bdv-calm2-mbp-mtnd4.png" alt="Example alignment" width="240">The final dataset can for example be visualized and interactively explored using BigDataViewer. Therefore, we specify three genes `-g Calm2,Mbp,mt-Nd4`, a crisper rendering `-rf 0.5`, and a relative z-spacing between the two planes that shows them close to each other `-z 2`. Of course, the same data can be visualized using `st-explorer` and `st-render`, and visualization options such as color or contrast per gene can be adjusted manually. This will display all sections in the container:
 ```bash
-st-bdv-view -i visium.n5 -g Calm2,Mbp,mt-Nd4 -c '0,150' -sf 0.5 -z 2
+st-bdv-view3d -i visium.n5 -g Calm2,Mbp,mt-Nd4 -rf 0.5 -z 2
 ```
+
+It is also possible to visualize a single slice, with interactive controls for rendering strategy, render factor, and filters:
+```bash
+st-bdv-view -i visium.n5 -d slice1.h5ad -g Calm2,Mbp,mt-Nd4 -rf 0.5
+```
+
 We encourage you to use this small two slice dataset as a starting point for playing with and extending **STIM**. If you have any questions, feature requests or concerns please open an issue here on GitHub. Thanks so much!
