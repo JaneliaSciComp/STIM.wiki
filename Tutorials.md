@@ -63,11 +63,18 @@ st-resave \
 ```
 It will automatically load the `*.csv` files from within the zipped file and add it to the `visium.n5` container-dataset already containing the first slice. The entire resaving process should take about 10 seconds on a modern notebook with an SSD. **Note**: if your browser automatically unzipped the data, just change `visium.zip` to the respective folder name, most likely `visium`.
 
-3. Next, we can again take a look at the data, which now includes both slice-datasets. We can do this interactively or by rendering using one of the following commands:
+3. Next, we can again take a look at the data, which now includes two slice-datasets. We can do this interactively
 ```bash
 st-explorer -i visium.n5
-st-bdv-view -i visium.n5 -g 'Calm2,Mbp' -rf 0.5
+```
+by rendering images for all desired genes
+```bash
 st-render -i visium.n5 -g 'Calm2,Mbp' -rf 0.5
+```
+or by looking at one of the datasets in the container
+```bash
+st-bdv-view -i visium.n5 -g 'Calm2,Mbp' -rf 0.5 -d slice1.h5ad
+st-bdv-view -i visium.n5 -g 'Calm2,Mbp' -rf 0.5 -d slice2.n5
 ```
 
 Selecting genes and adjusting visualization options work exactly as in the first tutorial.
