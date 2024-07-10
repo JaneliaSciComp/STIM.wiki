@@ -130,7 +130,7 @@ st-align-interactive -c visium.n5 -d1 slice1.h5ad -d2 slice2.h5ad -n 10 -rf 1.5
 
 This will load the datasets `slice1.h5ad` and `slice2.h5ad` from the `visium.n5` container, then computes the standard deviation, stores it in the datasets (so it is not recomputed later), and selects the `-n 10` genes with highest standard deviation for plotting. Upon loading, you will see the pair of ST data rendered in one color per section. Initially, the two sections are shown in their unaligned coordinates, and the first of the 10 automatically selected genes is used for rendering.
 
-<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/1_first_window.png" alt="GUI overview" width="360"> The GUI consists of two main parts: the viewport (A), and the sidebar (B). The _viewport_ is a standard `BigDataViewer`, where you can zoom, pan and rotate the data. In the _sidebar_, you will find the following _cards_: 
+<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/1_first_window.png" alt="GUI overview" width="360"> The GUI consists of two main parts: the viewport (A), and the sidebar (B). The _viewport_ is a standard `BigDataViewer`, where you can zoom, translate and rotate the data. In the _sidebar_, you will find the following _cards_: 
 1. **Display Modes**: how the data is visualized (e.g., single/fused, type of interpolation...)
 2. **Sources**: e.g., change colors for the sources
 3. **Groups**: to select what is displayed in BDV
