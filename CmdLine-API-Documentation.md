@@ -60,6 +60,18 @@ st-normalize \
 The only parameter you have to provide is the comma separated list of input datasets `-i` which are assumed to reside in an N5-container if additionally the `-c` option is given.
 You can optionally define a comma separated list of output paths `-o` (otherwise it'll append `'-normed'` to the dataset names).
 
+# Adding gene variability (`st-add-entropy`)
+You can compute gene expression variability metrics (e.g., standard deviation) before running pairwise alignment. 
+```bash
+st-add-entropy \
+     -i='/path/directory.n5/Puck_180528_20.h5ad' \
+     [-gl='stdev'] \
+     [-m='stdev'] \
+     [--numThreads=8]
+```
+These values will be stored as per-gene annotations in the dataset within the intended group as `stdev` if the `-gl` option is given, 
+otherwise the label is taken from the method (in the above case, `stdev`).
+
 # Iteractive viewing application (`st-explorer`)
 Run the interactive viewer as follows
 ```bash
