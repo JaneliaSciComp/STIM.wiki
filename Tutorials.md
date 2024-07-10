@@ -103,3 +103,45 @@ st-bdv-view -i visium.n5 -d slice1.h5ad -g Calm2,Mbp,mt-Nd4 -rf 0.5
 ```
 
 We encourage you to use this small two slice dataset as a starting point for playing with and extending **STIM**. If you have any questions, feature requests or concerns please open an issue here on GitHub. Thanks so much!
+
+# Tutorial: aligning from Python (notebooks)
+As an alternative to the command-line interface, we also provide the [`stimwrap`](https://github.com/rajewsky-lab/stimwrap) Python package, 
+which provides an API to call STIM programs from Python, e.g., via Jupyter Notebooks. This, together with the support for 
+`AnnData`-backed n5 containers, allows seamless integration of STIM into Python-based workflows (or, more specifically, `scverse`-based workflows).
+
+In practice, this means that you can have a single notebook where you can run preliminary data QC, 3D alignment, and any other downstream analysis
+such as cell typing, neighborhood analysis, differential expression, among others - without needing to convert data formats or use different languages.
+
+In a nutshell, you can install the `stimwrap` package via `pip`:
+
+```bash
+pip install stimwrap
+```
+
+From python, the workflow above (for aligning a multi-slice dataset) can be replicated as:
+```python
+import stimwrap as st
+
+# convert visium expression matrix to AnnData
+st.resave(input="visium.zip/section1_locations.csv,visium.zip/section1_reads.csv,slice1.h5ad")
+st.resave(input="visium.zip/section2_locations.csv,visium.zip/section2_reads.csv,slice2.h5ad")
+
+# add 2D slices (#1 and #2) to container
+st.add_slices(input=["slice1.h5ad", "slice2.h5ad"], container="visium.n5")
+
+# pairwise and global alignment
+st.align_pairs(container="visium.n5", num_genes=15, rendering_factor=0.5, max_epsilon=100, min_num_inliers_gene=30)
+st.align_global(container="visium.n5", absolute_threshold=100, rendering_factor=0.5, lmbda=0.0, skip_icp=True)
+
+# you can visualize the results using BDV or any other function from STIM
+# you will need to run Python from a session with a window server (e.g., local or remote X11)
+st.bdv_view3d(input="visium.n5", genes=['Calm2,Mbp,mt-Nd4'], rendering_factor=0.5, z_spacing_factor=2)
+```
+
+Above, we saved all slices as `h5ad` files, whereas in the tutorial above we stored section 2 as n5. Storing all
+as `h5ad` ensures that we do not need to convert the data more than once to perform later downstream analysis with
+`scverse` tools.
+
+You can refer to the documentation or the example notebooks for more information about the general workflow.
+For instance, we provide Jupyter Notebooks for the 3D registration of Open-ST data,
+plus some additional cases of downstream analysis, to showcase the interoperability of STIM with the Python ecosystem.
