@@ -119,6 +119,49 @@ st-bdv-view -i visium.n5 -d slice1.h5ad -g Calm2,Mbp,mt-Nd4 -rf 0.5
 
 We encourage you to use this small two slice dataset as a starting point for playing with and extending **STIM**. If you have any questions, feature requests or concerns please open an issue here on GitHub. Thanks so much!
 
+# Tutorial: interactive alignment with GUI
+You can align spatial transcriptomics data interactively using `st-align-interactive`, which provides a GUI based on `BigDataViewer`. Here you'll learn more about the GUI, how to navigate data, and how to perform alignment manually, with SIFT, or with ICP.
+
+First, launch the interactive alignment tool:
+
+```bash
+st-align-interactive -c visium.n5 -d1 slice1.h5ad -d2 slice2.h5ad -n 10 -rf 1.5
+```
+
+This will load the datasets `slice1.h5ad` and `slice2.h5ad` from the `visium.n5` container, then computes the standard deviation, stores it in the datasets (so it is not recomputed later), and selects the `-n 10` genes with highest standard deviation for plotting. Upon loading, you will see the pair of ST data rendered in one color per section. Initially, the two sections are shown in their unaligned coordinates, and the first of the 10 automatically selected genes is used for rendering.
+
+<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/1_first_window.png" alt="GUI overview" width="480"> The GUI consists of two main parts: the viewport (A), and the sidebar (B). The _viewport_ is a standard `BigDataViewer`, where you can zoom, pan and rotate the data. In the _sidebar_, you will find the following _cards_: 
+1. **Display Modes**: how the data is visualized (e.g., single/fused, type of interpolation...)
+2. **Sources**: e.g., change colors for the sources
+3. **Groups**: to select what is displayed in BDV
+4. **STIM Display Options**: some rendering settings (factor, brightness limits)
+5. **STIM Filtering Options**: to apply on-the-fly filters to the rendered image (Gaussian, Median...)
+6. **Manual Alignment**: one can perform pairwise alignment by dragging and scrolling with the mouse over the viewport
+7. **SIFT Alignment**: automatic interactive alignment using SIFT/RANSAC
+8. **ICP Alignment**: once SIFT alignment is performed, an additional round of ICP refinement is possible.
+
+<img align="left" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/2_change_gene_select.png" alt="Manual alignment, before" width="480"> You can change the gene used for visualization under `Groups`, by pressing the _radio_ button (circular) for the gene of interest.
+
+<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/3_add_gene.png" alt="Manual alignment, before" width="480"> Then, you will see a window where you can select the gene (tip: you can search for it using the textbox on the upper part), then clicking on the gene, and then pressing the `Add & Close` button.
+
+There are some [basic navigation instructions](https://imagej.net/plugins/bdv/#basic-navigation) that you can follow to zoom, drag, or rotate the data displayed with `BigDataViewer`. Also, there are some 
+
+## Interactive manual alignment
+<img align="left" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/6_manual_alignment_before.png" alt="Manual alignment, before" width="480"> To perform manual alignment, go to `Manual Alignment` and press `Start`. Then, you can scale, translate and rotate one section (moving) respect to another (fixed) by using the mouse. Refer to the [basic navigation instructions](https://imagej.net/plugins/bdv/#basic-navigation) for BigDataViewer. In general, you can:
+1. **scale** with the **mouse wheel**
+2. **rotate** with **left drag** anywhere on the canvas
+3. **translate** with **right or middle drag**
+
+<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/7_manual_alignment_after.png" alt="Manual alignment, after" width="480">The transformation matrix, displayed above the `Reset`/`Cancel`/`Start` buttons, is updated dynamically as you rotate, translate or scale the moving image. Once you are done, you can press `Finish` to keep the transformation. This will be used when rendering any other gene (thus, all will be aligned upon display).
+
+## Interactive alignment with SIFT
+<img align="left" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/8_sift_before.png" alt="SIFT alignment, before" width="480"> To perform alignment with SIFT, go to the `SIFT Alignment` card. We provide several presets for SIFT matching (from *fast* to *very thorough*), and more advanced SIFT options that can be used to tweak these presets and improve the automatic alignment. These parameters are briefly described in the GUI, common to those in `st-align-pairs`. One possible use-case of this *card* is to interactively explore and have a good intuition of parameters that are most suitable for the data at hand, i.e., before proceeding with all the pairwise alignments of sections (when >2 are available). Once you have chosen some parameters, click `Run SIFT alignment` - a progress bar will be updated in real time.
+
+<img align="left" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/geneslides-slow-resize.gif" alt="Manual alignment, after (changing genes, a GIF)" width="480"> Once SIFT alignment has finished, the alignment is previewed along with all the matches per gene. You can navigate all genes by going back to the `Groups` card, and selecting the gene of interest as described above. When adding new genes, these will appear aligned, as they will be automatically transformed using the estimated model. It is possible to store the transformation to the container by clicking on the *save* button (floppy disk icon), or reset the transformation.
+
+## Interactive alignment with ICP
+<img align="left" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/10_icp_progress.png" alt="ICP alignment" width="480"> Optionally, it is possible to refine the result from SIFT alignment using ICP. Navigate to the `ICP Alignment` card, adjust the parameters (similarly to SIFT alignment), and click `Run ICP alignment`. It is possible to store the transformation to the container by clicking on the *save* button (floppy disk icon), or reset the transformation.
+
 # Tutorial: aligning from Python (notebooks)
 As an alternative to the command-line interface, we also provide the [`stimwrap`](https://github.com/rajewsky-lab/stimwrap) Python package, 
 which provides an API to call STIM programs from Python, e.g., via Jupyter Notebooks. This, together with the support for 
