@@ -90,7 +90,7 @@ For your dataset, the optimal choice of parameters may vary. A good baseline for
 The `st-align-pairs` command will precompute and store the standard deviation values as gene annotations in the container. You can compute these values separately with the tool `st-add-entropy`, as:
 
 ```bash
-st-add-entropy -c visium.n5
+st-add-entropy -i visium.n5
 # then, compute the pairwise alignment
 st-align-pairs -c visium.n5 -n 15 -rf 0.5 --maxEpsilon 100 --minNumInliersGene 30 --entropyPath "stdev"
 ```
