@@ -125,10 +125,10 @@ You can align spatial transcriptomics data interactively using `st-align-interac
 First, launch the interactive alignment tool:
 
 ```bash
-st-align-interactive -c visium.n5 -d1 slice1.h5ad -d2 slice2.h5ad -n 10 -rf 1.5
+st-align-interactive -c visium.n5 -d1 slice1.h5ad -d2 slice2.n5 -n 10 -rf 1.5
 ```
 
-This will load the datasets `slice1.h5ad` and `slice2.h5ad` from the `visium.n5` container, then computes the standard deviation, stores it in the datasets (so it is not recomputed later), and selects the `-n 10` genes with highest standard deviation for plotting. Upon loading, you will see the pair of ST data rendered in one color per section. Initially, the two sections are shown in their unaligned coordinates, and the first of the 10 automatically selected genes is used for rendering.
+This will load the datasets `slice1.h5ad` and `slice2.n5` from the `visium.n5` container, then computes the standard deviation, stores it in the datasets (so it is not recomputed later), and selects the `-n 10` genes with highest standard deviation for plotting. Upon loading, you will see the pair of ST data rendered in one color per section. Initially, the two sections are shown in their unaligned coordinates, and the first of the 10 automatically selected genes is used for rendering.
 
 <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/1_first_window.png" alt="GUI overview" width="360"> The GUI consists of two main parts: the viewport (A), and the sidebar (B). The _viewport_ is a standard `BigDataViewer`, where you can zoom, translate and rotate the data. In the _sidebar_, you will find the following _cards_: 
 1. **Display Modes**: how the data is visualized (e.g., single/fused, type of interpolation...)
@@ -180,12 +180,9 @@ From python, the workflow above (for aligning a multi-slice dataset) can be repl
 ```python
 import stimwrap as st
 
-# convert visium expression matrix to AnnData
-st.resave(input="visium.zip/section1_locations.csv,visium.zip/section1_reads.csv,slice1.h5ad")
-st.resave(input="visium.zip/section2_locations.csv,visium.zip/section2_reads.csv,slice2.h5ad")
-
-# add 2D slices (#1 and #2) to container
-st.add_slices(input=["slice1.h5ad", "slice2.h5ad"], container="visium.n5")
+# convert visium expression matrix to AnnData and n5 (we can mix&match!)
+st.resave(input="visium.zip/section1_locations.csv,visium.zip/section1_reads.csv,slice1.h5ad", container="visium.n5")
+st.resave(input="visium.zip/section2_locations.csv,visium.zip/section2_reads.csv,slice2.n5", container="visium.n5")
 
 # pairwise and global alignment
 st.align_pairs(container="visium.n5", num_genes=15, rendering_factor=0.5, max_epsilon=100, min_num_inliers_gene=30)
@@ -196,9 +193,8 @@ st.align_global(container="visium.n5", absolute_threshold=100, rendering_factor=
 st.bdv_view3d(input="visium.n5", genes=['Calm2,Mbp,mt-Nd4'], rendering_factor=0.5, z_spacing_factor=2)
 ```
 
-Above, we saved all slices as `h5ad` files, whereas in the tutorial above we stored section 2 as n5. Storing all
-as `h5ad` ensures that we do not need to convert the data more than once to perform later downstream analysis with
-`scverse` tools.
+Above, we saved one slice as `h5ad` and another as `n5`. Storing both
+as `h5ad` would ensure that we do not need to convert the data more than once to perform later downstream analysis, e.g., with `scverse` tools.
 
 You can refer to the documentation or the example notebooks for more information about the general workflow.
 For instance, we provide Jupyter Notebooks for the 3D registration of Open-ST data,
