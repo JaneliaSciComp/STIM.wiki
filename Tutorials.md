@@ -90,7 +90,8 @@ For your dataset, the optimal choice of parameters may vary. A good baseline for
 The `st-align-pairs` command will precompute and store the standard deviation values as gene annotations in the container. You can compute these values separately with the tool `st-add-entropy`, as:
 
 ```bash
-st-add-entropy -i visium.n5
+st-add-entropy -i visium.n5/slice1.h5ad
+st-add-entropy -i visium.n5/slice2.n5
 # then, compute the pairwise alignment
 st-align-pairs -c visium.n5 -n 15 -rf 0.5 --maxEpsilon 100 --minNumInliersGene 30 --entropyPath "stdev"
 ```
@@ -130,7 +131,7 @@ st-align-interactive -c visium.n5 -d1 slice1.h5ad -d2 slice2.n5 -n 10 -rf 1.5
 
 This will load the datasets `slice1.h5ad` and `slice2.n5` from the `visium.n5` container, then computes the standard deviation, stores it in the datasets (so it is not recomputed later), and selects the `-n 10` genes with highest standard deviation for plotting. Upon loading, you will see the pair of ST data rendered in one color per section. Initially, the two sections are shown in their unaligned coordinates, and the first of the 10 automatically selected genes is used for rendering.
 
-<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/1_first_window.png" alt="GUI overview" width="360"> The GUI consists of two main parts: the viewport (A), and the sidebar (B). The _viewport_ is a standard `BigDataViewer`, where you can zoom, translate and rotate the data. In the _sidebar_, you will find the following _cards_: 
+<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/1_first_window.png" alt="GUI overview" width="360"> The GUI consists of two main parts: the viewport (A), and the sidebar (B). The _viewport_ is a standard `BigDataViewer`, where you can zoom, translate and rotate the data. In the _sidebar_, you will find the following _cards_ (more on cards 6-8 below):
 1. **Display Modes**: how the data is visualized (e.g., single/fused, type of interpolation...)
 2. **Sources**: e.g., change colors for the sources
 3. **Groups**: to select what is displayed in BDV
@@ -144,7 +145,7 @@ This will load the datasets `slice1.h5ad` and `slice2.n5` from the `visium.n5` c
 
 You can add more genes to BDV under the `STIM Display Options` card, and pressing `Genes(+)`. Then, you will see a window where you can select any gene in the data (tip: you can search for it using the textbox on the upper part). Then clicking on the gene, and pressing the `Add & Close` button.
 
-There are some [basic navigation instructions](https://imagej.net/plugins/bdv/#basic-navigation) that you can follow to zoom, drag, or rotate the data displayed with `BigDataViewer`. Also, there are some 
+If you are not familiar with the controls in `BigDataViewer`, here are some [basic navigation instructions](https://imagej.net/plugins/bdv/#basic-navigation) that you can follow to zoom, drag, or rotate the displayed data.
 
 ## Interactive manual alignment
 <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/6_manual_alignment_before.png" alt="Manual alignment, before" width="360"> To perform manual alignment, go to `Manual Alignment` and press `Start`. Then, you can scale, translate and rotate one section (moving) respect to another (fixed) by using the mouse. Refer to the [basic navigation instructions](https://imagej.net/plugins/bdv/#basic-navigation) for BigDataViewer. In general, you can:
@@ -155,7 +156,7 @@ There are some [basic navigation instructions](https://imagej.net/plugins/bdv/#b
 <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/7_manual_alignment_after.png" alt="Manual alignment, after" width="360">The transformation matrix, displayed above the `Reset`/`Cancel`/`Start` buttons, is updated dynamically as you rotate, translate or scale the moving image. Once you are done, you can press `Finish` to keep the transformation. This will be used when rendering any other gene (thus, all will be aligned upon display).
 
 ## Interactive alignment with SIFT
-<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/8_sift_before.png" alt="SIFT alignment, before" width="360"> To perform alignment with SIFT, go to the `SIFT Alignment` card. We provide several presets for SIFT matching (from *fast* to *very thorough*), and more advanced SIFT options that can be used to tweak these presets and improve the automatic alignment. These parameters are briefly described in the GUI, common to those in `st-align-pairs`. One possible use-case of this *card* is to interactively explore and have a good intuition of parameters that are most suitable for the data at hand, i.e., before proceeding with all the pairwise alignments of sections (when >2 are available). Once you have chosen some parameters, click `Run SIFT alignment` - a progress bar will be updated in real time.
+<img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/8_sift_before.png" alt="SIFT alignment, before" width="360"> To perform alignment with SIFT, go to the `SIFT Alignment` card. We provide several presets for SIFT matching (from *fast* to *very thorough*), and more advanced SIFT options that can be used to tweak these presets and improve the automatic alignment. These parameters are briefly described in the GUI, common to those in `st-align-pairs`. One possible use-case of this *card* is to interactively explore and have a good intuition of parameters that are most suitable for the data at hand, i.e., before proceeding with pairwise alignments of all the sections (when >2 are available). Once you have chosen some parameters, click `Run SIFT alignment` - a progress bar will be updated in real time.
 
 <img align="right" src="https://github.com/PreibischLab/STIM/blob/master/src/main/resources/wiki_gui/geneslides-slow-resize.gif" alt="Manual alignment, after (changing genes, a GIF)" width="360"> Once SIFT alignment has finished, the alignment is previewed along with all the matches per gene. You can navigate all genes by going back to the `Groups` card, and selecting the gene of interest as described above. When adding new genes, these will appear aligned, as they will be automatically transformed using the estimated model. It is possible to store the transformation to the container by clicking on the *save* button (floppy disk icon), or reset the transformation.
 
